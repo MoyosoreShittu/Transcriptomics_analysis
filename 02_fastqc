@@ -1,0 +1,34 @@
+#!/bin/bash
+
+# ------------------------------
+# FastQC + MultiQC pipeline
+# ------------------------------
+
+# Define directories
+RAW_DATA_DIR="/home1/amr31/transcriptomics/raw_fastq"
+QC_OUTPUT_DIR="/home1/amr31/transcriptomics/fastqc_reports"
+
+# Create the output directory if it doesn't exist
+echo "Creating output directory: $QC_OUTPUT_DIR"
+mkdir -p "$QC_OUTPUT_DIR"
+
+# Run FastQC on all gzipped FASTQ files in the raw data directory
+echo "Running FastQC on all .fastq.gz files..."
+fastqc "$RAW_DATA_DIR"/*.fastq.gz \
+  --outdir "$QC_OUTPUT_DIR" \
+  --threads 4 \
+  --quiet
+
+echo "FastQC analysis complete."
+echo "Individual reports are in: $QC_OUTPUT_DIR"
+
+# Generate a consolidated MultiQC report for easy viewing
+echo "Generating MultiQC report..."
+multiqc "$QC_OUTPUT_DIR" \
+  --outdir "$QC_OUTPUT_DIR" \
+  --filename "multiqc_report_raw.html" \
+  --quiet
+
+echo "MultiQC report generated: $QC_OUTPUT_DIR/multiqc_report_raw.html"
+echo "Raw data quality assessment step finished successfully."
+

@@ -1,0 +1,22 @@
+# Data & results
+raw_fastq/
+trimmed/
+counts/
+alignments/
+work/
+genomeIndex/
+fastp_reports/
+fastqc_reports/
+trimmed_fastqc_reports/
+
+# Large reference files
+*.fa
+*.gtf
+
+# Nextflow
+.nextflow*
+.nextflow/
+
+# Logs
+*.log
+
